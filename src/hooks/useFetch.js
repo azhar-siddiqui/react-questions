@@ -4,6 +4,7 @@ export function useFetch(url) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
     // 1. Create a controller to abort requests if dependencies change
@@ -24,6 +25,7 @@ export function useFetch(url) {
 
         const result = await response.json();
         setData(result);
+        setTotal(result.total);
       } catch (err) {
         // 3. Ignore errors caused by our own deliberate aborts
         if (err.name !== "AbortError") {
@@ -44,6 +46,5 @@ export function useFetch(url) {
       controller.abort();
     };
   }, [url]); // Hook triggers automatically whenever the URL changes
-
-  return { data, isLoading, error };
+  return { data, total, isLoading, error };
 }
